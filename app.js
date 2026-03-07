@@ -1,9 +1,17 @@
-if (navigator.serviceWorker.controller) {
-console.log('[PWA Builder] active service worker found, no need to register')
-} else {
-navigator.serviceWorker.register('/sw.js', {
-scope: 'https://x1288664.github.io/ACNH-Turnip-Price-Tracker.github.io'
-}).then(function(reg) {
-console.log('Service worker has been registered for scope:'+ reg.scope);
-});
+/* ===========================================================
+   app.js — Service Worker 登録スクリプト
+   ※ このスクリプトは </body> 直前で読み込まれます
+   =========================================================== */
+
+/* serviceWorker が未サポートのブラウザでは何もしない */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js')
+            .then(function (reg) {
+                console.log('[SW] Registered. Scope:', reg.scope);
+            })
+            .catch(function (err) {
+                console.warn('[SW] Registration failed:', err);
+            });
+    });
 }
