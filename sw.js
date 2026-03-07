@@ -3,7 +3,7 @@
    Strategy: Cache-First with Network Fallback
    =========================================================== */
 
-const CACHE_NAME = 'kabu-tracker-v1';
+const CACHE_NAME = 'kabu-tracker-v1.1.1';
 
 /* キャッシュ対象ファイルリスト */
 const ASSETS_TO_CACHE = [
