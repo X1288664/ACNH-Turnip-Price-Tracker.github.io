@@ -1,0 +1,18 @@
+{
+ "name": "🌿 カブ価トラッカー | あつまれどうぶつの森",
+ "short_name": "🌿 カブ価トラッカー ",
+ "start_url": "https://x1288664.github.io/ACNH-Turnip-Price-Tracker.github.io",
+ "description": "あつまれどうぶつの森のカブ価を記録するツールです。",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#FFFFFF",
+ "background_color": "#ffffff",
+ "icons": [
+  {
+   "src": "https://x1288664.github.io/ACNH-Turnip-Price-Tracker.github.io/favicon.ico",
+   "sizes": "48x48",
+   "type": "image/vnd.microsoft.icon"
+  }
+ ],
+ "scope": "https://x1288664.github.io/ACNH-Turnip-Price-Tracker.github.io"
+}
