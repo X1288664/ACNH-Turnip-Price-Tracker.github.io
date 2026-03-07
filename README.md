@@ -117,6 +117,10 @@ PROFIT:+25000
 
 ## 📦 バージョン履歴
 
+### Ver.1.1.2 — 2026-03-07
+**UI Fix**
+- サイトのデータ一覧の位置を変更
+
 ### Ver.1.1.1 — 2026-03-07
 **Bug Fixes**
 - PWA の Service Worker を Cache-First + Network Fallback 戦略に完全書き換え
