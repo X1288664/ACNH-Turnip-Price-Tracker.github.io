@@ -530,6 +530,117 @@
             margin-top: 16px;
         }
 
+        /* ===== Info / Link Card ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .info-item {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .info-item .ii-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-item .ii-text {
+            font-size: 0.82rem;
+            color: var(--text3);
+            line-height: 1.55;
+        }
+
+        .info-item .ii-text strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.84rem;
+        }
+
+        .link-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .link-list li a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text3);
+            text-decoration: none;
+            font-size: 0.86rem;
+            transition: all 0.18s;
+        }
+
+        .link-list li a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .link-list li a .link-num {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent4);
+            min-width: 24px;
+        }
+
+        .link-list li a .link-title {
+            font-weight: 600;
+        }
+
+        .link-list li a .link-url {
+            font-size: 0.74rem;
+            color: var(--text2);
+            margin-left: auto;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+            padding: 20px 24px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text2);
+            line-height: 2;
+        }
+
+        footer .footer-credit {
+            color: var(--text3);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        footer .footer-sep {
+            margin: 0 8px;
+            opacity: 0.4;
+        }
+
+        footer a {
+            color: var(--text2);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
         /* ===== Responsive ===== */
         @media (max-width: 640px) {
             .prices-grid {
@@ -683,6 +794,41 @@
                 <button class="btn btn-primary btn-sm" id="copyBtn">📋 クリップボードにコピー</button>
                 <button class="btn btn-secondary btn-sm" id="downloadBtn">⬇ .txtダウンロード</button>
             </div>
+        </div>
+
+        <!-- 外部リンク・サイト情報 -->
+        <div class="card">
+            <div class="card-title">ℹ️ このサイトについて &amp; おすすめリンク</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="ii-icon">🌐</div>
+                    <div class="ii-text"><strong>GitHub Pages で公開</strong>ブラウザさえあれば誰でも無料で利用できます。</div>
+                </div>
+                <div class="info-item">
+                    <div class="ii-icon">🤖</div>
+                    <div class="ii-text"><strong>Google Antigravity で制作</strong>AIコーディングアシスタントを使用して作成されました。</div>
+                </div>
+                <div class="info-item">
+                    <div class="ii-icon">🔒</div>
+                    <div class="ii-text"><strong>データはローカル保存（LocalStorage）</strong>サーバーへの送信は一切なく安全ですが、別デバイスとのデータ連携はできません。
+                    </div>
+                </div>
+            </div>
+            <div
+                style="font-size:0.78rem;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">
+                🔗 カブ価予測・参考サイト</div>
+            <ul class="link-list">
+                <li><a href="https://artem6.github.io/acnh_turnips/?locale=ja-jp" target="_blank" rel="noopener">
+                        <span class="link-num">01</span>
+                        <span class="link-title">カブ価予測ツール</span>
+                        <span class="link-url">artem6.github.io ↗</span>
+                    </a></li>
+                <li><a href="https://altema.jp/atsumori/kabuchecker" target="_blank" rel="noopener">
+                        <span class="link-num">02</span>
+                        <span class="link-title">アルテマ｜カブ価予測ツール・今週の売り時を簡単予想</span>
+                        <span class="link-url">altema.jp ↗</span>
+                    </a></li>
+            </ul>
         </div>
 
         <!-- データ一覧 タブ -->
@@ -1180,6 +1326,27 @@
         /* ==== 初期化 ==== */
         render();
     </script>
+
+    <!-- フッター -->
+    <footer>
+        <div>
+            🌿 カブ価トラッカー &nbsp;|&nbsp; あつまれどうぶつの森 週次カブ価記録帳
+        </div>
+        <div style="margin-top:4px;">
+            <a href="https://github.com" target="_blank" rel="noopener">GitHub Pages</a> で公開 &nbsp;·&nbsp;
+            データはブラウザ内（LocalStorage）にのみ保存されます
+        </div>
+        <div style="margin-top:8px;" class="footer-credit">
+            Created with&nbsp;
+            <span>xAI Grok</span>
+            <span class="footer-sep">·</span>
+            <span>Google Antigravity</span>
+            <span class="footer-sep">·</span>
+            <span>X1288664</span>
+            <span>あつまれどうぶつの森-カブ価トラッカー Ver.1.0.0</span>
+        </div>
+    </footer>
+
 </body>
 
 </html>
