@@ -805,6 +805,9 @@
                 </select>
                 <button class="btn btn-primary btn-sm" id="copyBtn">📋 クリップボードにコピー</button>
                 <button class="btn btn-secondary btn-sm" id="downloadBtn">⬇ .txtダウンロード</button>
+                <button class="btn btn-success btn-sm" id="exportJsonBtn">📦 JSONで出力（別デバイス用）</button>
+                <button class="btn btn-secondary btn-sm" id="importJsonBtn">📥 JSONをインポート</button>
+                <input type="file" id="importFile" accept=".json" style="display:none;">
             </div>
         </div>
 
@@ -1342,6 +1345,77 @@
             showToast(`${fileName} をダウンロードしました！`);
         });
 
+        /* ==== JSONエクスポート・インポート ==== */
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            const data = loadData();
+            if (data.length === 0) { showToast('データがありません', true); return; }
+            const now = new Date();
+            const ymd = now.getFullYear() + pad(now.getMonth() + 1, 2) + pad(now.getDate(), 2);
+            const fileName = `kabu_data_${ymd}.json`;
+            const jsonText = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonText], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = fileName; a.click();
+            URL.revokeObjectURL(url);
+            showToast(`${fileName} をエクスポートしました！`);
+        });
+
+        document.getElementById('importJsonBtn').addEventListener('click', () => {
+            document.getElementById('importFile').click();
+        });
+
+        document.getElementById('importFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.type !== 'application/json' && !file.name.endsWith('.json')) {
+                showToast('JSON形式以外はインポートできません', true);
+                this.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    const importedWeeks = JSON.parse(event.target.result);
+                    if (!Array.isArray(importedWeeks)) throw new Error('Invalid format');
+
+                    let existingWeeks = loadData();
+                    let addedCount = 0;
+                    let mergedCount = 0;
+
+                    importedWeeks.forEach(iWeek => {
+                        const existingIdx = existingWeeks.findIndex(ew => ew.startDate === iWeek.startDate);
+                        if (existingIdx !== -1) {
+                            // 同じstartDateが存在する場合は上書き
+                            existingWeeks[existingIdx] = { ...existingWeeks[existingIdx], ...iWeek };
+                            mergedCount++;
+                        } else {
+                            // 新規追加
+                            existingWeeks.push(iWeek);
+                            addedCount++;
+                        }
+                    });
+
+                    // 日付順（startDate昇順）にソート
+                    existingWeeks.sort((a, b) => {
+                        if (!a.startDate) return 1;
+                        if (!b.startDate) return -1;
+                        return a.startDate.localeCompare(b.startDate);
+                    });
+
+                    saveData(existingWeeks);
+                    render();
+                    showToast(`${addedCount}件追加・${mergedCount}件マージしました`);
+                } catch (err) {
+                    showToast('インポートに失敗しました。正しいJSON形式か確認してください', true);
+                    console.error(err);
+                }
+                this.value = ''; // Reset input
+            };
+            reader.readAsText(file);
+        });
+
         /* ==== 初期化 ==== */
         render();
     </script>
@@ -1349,7 +1423,7 @@
     <!-- フッター -->
     <footer>
         <div>
-            🌿 週次カブ価記録帳 &nbsp;|&nbsp; あつまれどうぶつの森 カブ価トラッカー Ver.1.1.2
+            🌿 週次カブ価記録帳 &nbsp;|&nbsp; あつまれどうぶつの森 カブ価トラッカー Ver.1.2.0
         </div>
         <div style="margin-top:4px;">
             <a href="https://github.com" target="_blank" rel="noopener">GitHub Pages</a> で公開 &nbsp;·&nbsp;
