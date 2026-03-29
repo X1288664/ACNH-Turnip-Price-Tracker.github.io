@@ -284,48 +284,151 @@
             margin-top: 16px;
         }
 
-        /* ===== Tabs ===== */
-        .tabs-wrapper {
-            margin-bottom: 0;
+        /* ===== Calc Tool ===== */
+        .calc-tool {
+            margin-top: 6px;
+            padding: 10px;
+            background: rgba(22, 27, 34, 0.5);
+            border-radius: 6px;
+            border: 1px dashed var(--border);
         }
 
-        .tabs-header {
+        .calc-tool .calc-title {
+            font-size: 0.72rem;
+            color: var(--text2);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .calc-tool .calc-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .calc-tool input {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            padding: 4px 6px;
+            font-size: 0.8rem;
+            outline: none;
+            width: 70px;
+            flex-grow: 1;
+            min-width: 60px;
+        }
+
+        .calc-tool input:focus {
+            border-color: var(--accent);
+        }
+
+        .calc-plus {
+            color: var(--text2);
+            font-weight: bold;
+        }
+
+        /* ===== New Pagination ===== */
+        .pagination-container {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .year-pagination {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .year-btn {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text2);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .year-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .year-btn.active {
+            background: var(--accent);
+            color: #0d1117;
+            border-color: var(--accent);
+        }
+
+        .month-pagination {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: var(--bg2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .month-tabs {
             display: flex;
             gap: 4px;
             flex-wrap: wrap;
-            border-bottom: 2px solid var(--border);
-            margin-bottom: 0;
+            justify-content: center;
         }
 
-        .tab-btn {
-            padding: 8px 18px;
+        .month-btn {
+            padding: 6px 12px;
+            background: transparent;
+            border: none;
+            color: var(--text3);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .month-btn:hover {
+            background: var(--bg3);
+        }
+
+        .month-btn.active {
+            background: var(--bg3);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .nav-btn {
             background: transparent;
             border: none;
             color: var(--text2);
-            font-size: 0.88rem;
-            font-weight: 600;
             cursor: pointer;
-            border-bottom: 3px solid transparent;
-            margin-bottom: -2px;
-            transition: all 0.18s;
-            letter-spacing: 0.03em;
+            padding: 4px 8px;
+            font-size: 1rem;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .tab-btn:hover {
-            color: var(--text);
+        .nav-btn:hover:not(:disabled) {
+            color: var(--accent);
         }
 
-        .tab-btn.active {
-            color: var(--tab-active);
-            border-bottom-color: var(--tab-active);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
         }
 
         /* ===== Entry Block ===== */
@@ -719,10 +822,25 @@
                     <div class="form-group">
                         <label for="purchaseAmount">購入総額 (ベル)</label>
                         <input type="number" id="purchaseAmount" min="0" placeholder="例: 95000">
+                        <div class="calc-tool">
+                            <div class="calc-title">💡 購入額 自動計算 (1スタック=100カブ)</div>
+                            <div class="calc-row">
+                                <input type="number" id="calcBuyPrice" placeholder="単価" min="0"> <span class="calc-plus">×</span>
+                                <input type="number" id="calcBuyStacks" placeholder="スタック" min="0"> <span class="calc-plus">+</span>
+                                <input type="number" id="calcBuyLoose" placeholder="端数(カブ)" min="0" step="10">
+                            </div>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="saleAmount">売上総額 (ベル)</label>
                         <input type="number" id="saleAmount" min="0" placeholder="例: 120000">
+                        <div class="calc-tool">
+                            <div class="calc-title">💡 売上額 自動計算 (1袋=99,000ベル)</div>
+                            <div class="calc-row">
+                                <input type="number" id="calcSellBags" placeholder="満ベル袋" min="0"> <span class="calc-plus">× 99,000 +</span>
+                                <input type="number" id="calcSellLoose" placeholder="端数(ベル)" min="0">
+                            </div>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="profitDisplay">利益 <span style="font-weight:400;color:var(--text2);">(自動 or
@@ -816,9 +934,14 @@
         <!-- データ一覧 タブ -->
         <div class="card" id="list-card">
             <div class="card-title">📊 週次記録一覧</div>
-            <div class="tabs-wrapper">
-                <div class="tabs-header" id="tabsHeader"></div>
-                <div id="tabsContent" style="padding-top:16px;"></div>
+            <div id="tabsContent"></div>
+            <div id="paginationContainer" class="pagination-container" style="display:none;">
+                <div class="year-pagination" id="yearPagination"></div>
+                <div class="month-pagination" id="monthPagination">
+                    <button class="nav-btn" id="prevMonthBtn">◀</button>
+                    <div class="month-tabs" id="monthTabs"></div>
+                    <button class="nav-btn" id="nextMonthBtn">▶</button>
+                </div>
             </div>
         </div>
 
@@ -1048,6 +1171,13 @@
             document.getElementById('sunPrice').classList.remove('error');
             // フォームカードのタイトル戻す
             document.querySelector('#form-card .card-title').textContent = '📝 週次データ入力';
+            // 計算機ツールもクリア
+            try {
+                ['calcBuyPrice', 'calcBuyStacks', 'calcBuyLoose', 'calcSellBags', 'calcSellLoose'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            } catch(e) {}
         }
 
         function fillForm(record) {
@@ -1074,52 +1204,115 @@
             document.getElementById('form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
+        /* ==== ペジネーション状態 ==== */
+        let currentMonthIdx = 0;
+
         /* ==== タブ生成 ==== */
         function renderTabs(records) {
-            const header = document.getElementById('tabsHeader');
             const content = document.getElementById('tabsContent');
-            header.innerHTML = '';
+            const paginationContainer = document.getElementById('paginationContainer');
+            const yearPagination = document.getElementById('yearPagination');
+            const monthTabs = document.getElementById('monthTabs');
+            
             content.innerHTML = '';
-
+            
             if (records.length === 0) {
                 content.innerHTML = `<div class="empty-state"><div class="emoji">🌱</div><p>まだデータがありません。<br>上のフォームから最初の週を登録しましょう！</p></div>`;
+                if(paginationContainer) paginationContainer.style.display = 'none';
                 return;
             }
 
-            const WEEKS_PER_TAB = 5;
-            const tabCount = Math.ceil(records.length / WEEKS_PER_TAB);
-
-            for (let t = 0; t < tabCount; t++) {
-                const start = t * WEEKS_PER_TAB;
-                const end = Math.min(start + WEEKS_PER_TAB, records.length);
-                const label = `第${t + 1}グループ (${pad(start + 1, 3)}〜${pad(end, 3)})`;
-
-                // タブボタン
-                const btn = document.createElement('button');
-                btn.className = 'tab-btn' + (t === 0 ? ' active' : '');
-                btn.textContent = label;
-                btn.dataset.tab = t;
-                btn.addEventListener('click', () => switchTab(t));
-                header.appendChild(btn);
-
-                // タブコンテンツ
-                const div = document.createElement('div');
-                div.className = 'tab-content' + (t === 0 ? ' active' : '');
-                div.dataset.tab = t;
-
-                const slice = records.slice(start, end);
-                slice.forEach((record, si) => {
-                    const globalIdx = start + si;
-                    div.appendChild(createWeekBlock(record, globalIdx, records));
-                });
-
-                content.appendChild(div);
+            if(paginationContainer) {
+                paginationContainer.style.display = 'flex';
+                yearPagination.innerHTML = '';
+                monthTabs.innerHTML = '';
             }
-        }
 
-        function switchTab(idx) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === idx));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', Number(c.dataset.tab) === idx));
+            const WEEKS_PER_MONTH = 5;
+            const MONTHS_PER_YEAR = 12;
+            const totalMonths = Math.ceil(records.length / WEEKS_PER_MONTH);
+            const totalYears = Math.ceil(totalMonths / MONTHS_PER_YEAR);
+
+            if (currentMonthIdx >= totalMonths) currentMonthIdx = Math.max(0, totalMonths - 1);
+            
+            const currentYearIdx = Math.floor(currentMonthIdx / MONTHS_PER_YEAR);
+
+            if (paginationContainer) {
+                // Yearボタン生成
+                if (totalYears > 1) {
+                    for (let y = 0; y < totalYears; y++) {
+                        const btn = document.createElement('button');
+                        btn.className = 'year-btn' + (y === currentYearIdx ? ' active' : '');
+                        btn.textContent = `${y + 1}年目`;
+                        btn.addEventListener('click', () => {
+                            currentMonthIdx = y * MONTHS_PER_YEAR;
+                            renderTabs(records);
+                        });
+                        yearPagination.appendChild(btn);
+                    }
+                    yearPagination.style.display = 'flex';
+                } else {
+                    yearPagination.style.display = 'none';
+                }
+
+                // Monthボタン生成
+                const startMonth = currentYearIdx * MONTHS_PER_YEAR;
+                const endMonth = Math.min(startMonth + MONTHS_PER_YEAR, totalMonths);
+
+                for (let m = startMonth; m < endMonth; m++) {
+                    const monthInYear = m - startMonth + 1;
+                    const btn = document.createElement('button');
+                    btn.className = 'month-btn' + (m === currentMonthIdx ? ' active' : '');
+                    btn.textContent = `[${monthInYear}ヶ月目]`;
+                    btn.addEventListener('click', () => {
+                        currentMonthIdx = m;
+                        renderTabs(records);
+                    });
+                    monthTabs.appendChild(btn);
+                }
+
+                // 矢印ボタン
+                const prevBtn = document.getElementById('prevMonthBtn');
+                const nextBtn = document.getElementById('nextMonthBtn');
+                
+                // イベントリスナーの重複を防ぐためcloneして置き換える
+                const newPrev = prevBtn.cloneNode(true);
+                const newNext = nextBtn.cloneNode(true);
+                prevBtn.parentNode.replaceChild(newPrev, prevBtn);
+                nextBtn.parentNode.replaceChild(newNext, nextBtn);
+
+                newPrev.disabled = currentMonthIdx === 0;
+                newNext.disabled = currentMonthIdx >= totalMonths - 1;
+
+                newPrev.addEventListener('click', () => {
+                    if (currentMonthIdx > 0) {
+                        currentMonthIdx--;
+                        renderTabs(records);
+                    }
+                });
+                newNext.addEventListener('click', () => {
+                    if (currentMonthIdx < totalMonths - 1) {
+                        currentMonthIdx++;
+                        renderTabs(records);
+                    }
+                });
+            }
+
+            // 週ブロックの生成表示
+            const startIdx = currentMonthIdx * WEEKS_PER_MONTH;
+            const endIdx = Math.min(startIdx + WEEKS_PER_MONTH, records.length);
+            const slice = records.slice(startIdx, endIdx);
+
+            const div = document.createElement('div');
+            // アニメーション用クラスを追加しても良いが、シンプルに
+            div.style.animation = 'fadeIn 0.2s ease';
+
+            slice.forEach((record, si) => {
+                const globalIdx = startIdx + si;
+                div.appendChild(createWeekBlock(record, globalIdx, records));
+            });
+
+            content.appendChild(div);
         }
 
         /* ==== 週ブロック生成 ==== */
@@ -1319,6 +1512,38 @@
         document.getElementById('purchaseAmount').addEventListener('input', updateProfitDisplay);
         document.getElementById('saleAmount').addEventListener('input', updateProfitDisplay);
 
+        /* ==== 計算機自動入力 ==== */
+        function updateBuyCalc() {
+            const p = parseInt(document.getElementById('calcBuyPrice').value) || 0;
+            const s = parseInt(document.getElementById('calcBuyStacks').value) || 0;
+            const l = parseInt(document.getElementById('calcBuyLoose').value) || 0;
+            if (document.getElementById('calcBuyPrice').value || document.getElementById('calcBuyStacks').value || document.getElementById('calcBuyLoose').value) {
+                const total = p * (s * 100 + l);
+                document.getElementById('purchaseAmount').value = total || '';
+                updateProfitDisplay();
+            }
+        }
+
+        function updateSellCalc() {
+            const b = parseInt(document.getElementById('calcSellBags').value) || 0;
+            const l = parseInt(document.getElementById('calcSellLoose').value) || 0;
+            if (document.getElementById('calcSellBags').value || document.getElementById('calcSellLoose').value) {
+                const total = b * 99000 + l;
+                document.getElementById('saleAmount').value = total || '';
+                updateProfitDisplay();
+            }
+        }
+
+        ['calcBuyPrice', 'calcBuyStacks', 'calcBuyLoose'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.addEventListener('input', updateBuyCalc);
+        });
+
+        ['calcSellBags', 'calcSellLoose'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.addEventListener('input', updateSellCalc);
+        });
+
         /* ==== クリアボタン ==== */
         document.getElementById('clearFormBtn').addEventListener('click', clearForm);
 
@@ -1340,8 +1565,13 @@
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = fileName; a.click();
-            URL.revokeObjectURL(url);
+            a.style.display = 'none';
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast(`${fileName} をダウンロードしました！`);
         });
 
@@ -1356,8 +1586,13 @@
             const blob = new Blob([jsonText], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = fileName; a.click();
-            URL.revokeObjectURL(url);
+            a.style.display = 'none';
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast(`${fileName} をエクスポートしました！`);
         });
 
@@ -1423,7 +1658,7 @@
     <!-- フッター -->
     <footer>
         <div>
-            🌿 週次カブ価記録帳 &nbsp;|&nbsp; あつまれどうぶつの森 カブ価トラッカー Ver.1.2.0
+            🌿 週次カブ価記録帳 &nbsp;|&nbsp; あつまれどうぶつの森 カブ価トラッカー Ver.1.3.0
         </div>
         <div style="margin-top:4px;">
             <a href="https://github.com" target="_blank" rel="noopener">GitHub Pages</a> で公開 &nbsp;·&nbsp;

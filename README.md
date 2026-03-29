@@ -4,7 +4,7 @@
 
 🔗 **公開URL**: [https://x1288664.github.io/ACNH-Turnip-Price-Tracker.github.io/](https://x1288664.github.io/ACNH-Turnip-Price-Tracker.github.io/)
 
-![Badge](https://img.shields.io/badge/version-v1.2.0-3fb950?style=flat-square)
+![Badge](https://img.shields.io/badge/version-v1.3.0-3fb950?style=flat-square)
 ![Badge](https://img.shields.io/badge/PWA-対応-58a6ff?style=flat-square)
 ![Badge](https://img.shields.io/badge/データ保存-LocalStorage-d2a679?style=flat-square)
 ![Badge](https://img.shields.io/badge/バックエンド-なし-f78166?style=flat-square)
@@ -121,6 +121,12 @@ PROFIT:+25000
 ---
 
 ## 📦 バージョン履歴
+
+### Ver.1.3.0 — 2026-03-29
+**New Features & UI Improvements**
+- 購入総額および売上総額の自動計算入力UIを追加（単価・スタック数や、満ベル数からの計算に対応）
+- データを自動で整理・表示するリスト一覧のページネーションをカード最下部に移動し、使いやすいタブ式（1ヶ月目／1年目...）に刷新
+- JSONや.txtでのデータ出力時、一部の環境でダウンロードが実行されないバグを修正
 
 ### Ver.1.2.0 — 2026-03-12
 **New Features: Export / Import**
